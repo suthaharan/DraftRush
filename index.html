@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draft Rush</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen active">
+        <div class="container">
+            <h1 class="game-title">Draft Rush</h1>
+            <p class="subtitle">Strategic Esports Drafting Under Time Pressure</p>
+            <div class="welcome-content">
+                <input type="text" id="player-name" placeholder="Enter your name" maxlength="20" autocomplete="off">
+                <button id="start-game-btn" class="btn btn-primary">Start Draft</button>
+                <div class="welcome-buttons">
+                    <button id="view-rules-btn" class="btn btn-secondary">Rules</button>
+                    <button id="view-settings-btn" class="btn btn-secondary">Settings</button>
+                    <button id="view-leaderboard-btn" class="btn btn-secondary">Leaderboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rules Screen -->
+    <div id="rules-screen" class="screen">
+        <div class="container">
+            <h2>Game Rules</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">Objective</button>
+                    <div class="accordion-content">
+                        <p>Draft a complete team of 5 champions/agents and ban 3 threats within 60 seconds. Score points based on synergy, counters, and speed.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Scoring System</button>
+                    <div class="accordion-content">
+                        <ul>
+                            <li><strong>Base Points:</strong> 10 points per pick/ban</li>
+                            <li><strong>Synergy Bonus:</strong> +15 points for complementary roles</li>
+                            <li><strong>Counter Bonus:</strong> +20 points for countering threats</li>
+                            <li><strong>Time Bonus:</strong> Multiplier based on remaining time</li>
+                            <li><strong>Penalties:</strong> -10 points for unbalanced compositions</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Gameplay</button>
+                    <div class="accordion-content">
+                        <p>Each round presents random opponent threats and team needs. Select champions from the pool to build your team. Picks and bans are final once selected.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Difficulty Levels</button>
+                    <div class="accordion-content">
+                        <ul>
+                            <li><strong>Easy:</strong> Simple threats, more time</li>
+                            <li><strong>Medium:</strong> Moderate threats, standard time</li>
+                            <li><strong>Hard:</strong> Complex threats, less time</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <button id="back-from-rules" class="btn btn-primary">Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="screen">
+        <div class="container">
+            <h2>Settings</h2>
+            <div class="settings-content">
+                <div class="setting-item">
+                    <label for="game-time">Game Time (seconds):</label>
+                    <input type="number" id="game-time" min="30" max="120" value="60">
+                </div>
+                <div class="setting-item">
+                    <label for="difficulty">Difficulty Level:</label>
+                    <select id="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label for="sound-toggle">Sound Effects:</label>
+                    <input type="checkbox" id="sound-toggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label for="theme-select">Theme:</label>
+                    <select id="theme-select">
+                        <option value="dark" selected>Dark</option>
+                        <option value="light">Light</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <button id="export-scores" class="btn btn-secondary">Export Scores</button>
+                    <button id="import-scores" class="btn btn-secondary">Import Scores</button>
+                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                </div>
+                <div class="setting-item">
+                    <button id="clear-scores" class="btn btn-danger">Clear All Scores</button>
+                </div>
+            </div>
+            <button id="back-from-settings" class="btn btn-primary">Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="container">
+            <div class="game-header">
+                <div class="player-info">
+                    <span id="current-player-name"></span>
+                </div>
+                <div class="timer-container">
+                    <div class="timer" id="timer">60</div>
+                    <div class="timer-bar">
+                        <div class="timer-fill" id="timer-fill"></div>
+                    </div>
+                </div>
+                <div class="score-display">
+                    <span>Score: <span id="current-score">0</span></span>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <div class="game-info">
+                    <div class="threats-section">
+                        <h3>Opponent Threats</h3>
+                        <div id="threats-list" class="threats-list"></div>
+                    </div>
+                    <div class="needs-section">
+                        <h3>Team Needs</h3>
+                        <div id="needs-list" class="needs-list"></div>
+                    </div>
+                </div>
+
+                <div class="draft-section">
+                    <div class="picks-section">
+                        <h3>Your Picks (5)</h3>
+                        <div id="picks-container" class="champions-container"></div>
+                    </div>
+                    <div class="bans-section">
+                        <h3>Your Bans (3)</h3>
+                        <div id="bans-container" class="champions-container"></div>
+                    </div>
+                </div>
+
+                <div class="champion-pool">
+                    <h3>Champion Pool</h3>
+                    <div id="champion-pool" class="champion-pool-grid"></div>
+                </div>
+            </div>
+
+            <div class="game-actions">
+                <button id="end-game-btn" class="btn btn-danger">End Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+        <div class="container">
+            <h2>Draft Complete!</h2>
+            <div class="results-content">
+                <div class="final-score">
+                    <h3>Final Score</h3>
+                    <div class="score-value" id="final-score">0</div>
+                </div>
+                <div class="score-breakdown">
+                    <h3>Score Breakdown</h3>
+                    <div id="score-breakdown"></div>
+                </div>
+                <div class="session-stats">
+                    <h3>Session Statistics</h3>
+                    <div id="session-stats"></div>
+                </div>
+            </div>
+            <div class="results-actions">
+                <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+                <button id="back-to-menu-btn" class="btn btn-secondary">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div id="leaderboard-screen" class="screen">
+        <div class="container">
+            <h2>Leaderboard</h2>
+            <div class="leaderboard-content">
+                <div id="leaderboard-list" class="leaderboard-list"></div>
+            </div>
+            <button id="back-from-leaderboard" class="btn btn-primary">Back to Menu</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
